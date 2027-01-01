@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f4ee" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="خواطر" />
+  <title>خواطر | حساب الهاند</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --paper: #fffdf9;
+      --paper-2: #fbfaf6;
+      --ink: #202b2d;
+      --muted: #788083;
+      --line: #e8e5dc;
+      --teal: #247b78;
+      --teal-soft: #e4f2ef;
+      --peach: #c8765a;
+      --peach-soft: #fbe9df;
+      --gold: #b18438;
+      --gold-soft: #fbf2d9;
+      --danger: #b4534d;
+      --danger-soft: #fff0ee;
+      --shadow: 0 16px 38px rgba(43, 53, 48, .07);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: radial-gradient(circle at 6% 0%, #fff 0, transparent 28rem), var(--bg);
+      color: var(--ink);
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 16px; background: var(--teal); color: #fff;
+      font-weight: 800; letter-spacing: -.06em; box-shadow: 0 9px 20px rgba(36,123,120,.18);
+    }
+    .brand-mark img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; display: block; }
+    .brand h1 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+      background: var(--paper); color: var(--ink); transition: .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #c5d9d4; }
+    .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn.soft { background: var(--teal-soft); color: #1d625f; border-color: transparent; }
+    .btn.warning { background: var(--gold-soft); color: #81611d; border-color: transparent; }
+    .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: #f2d7d3; }
+    .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .hero {
+      background: linear-gradient(130deg, #e8f3f0 0%, #fffdf9 58%, #fdf0e4 100%);
+      border: 1px solid #e3e7df; border-radius: 24px; padding: 24px;
+      display: flex; justify-content: space-between; gap: 20px; align-items: end;
+      box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .hero h2 { margin: 0 0 7px; font-size: 27px; letter-spacing: -.05em; }
+    .hero p { margin: 0; color: #627071; line-height: 1.8; max-width: 620px; }
+    .progress-box { min-width: 180px; text-align: left; }
+    .progress-box strong { display: block; font-size: 25px; color: var(--teal); }
+    .progress-box span { color: var(--muted); font-size: 12px; }
+    .progress { height: 8px; border-radius: 99px; background: #ddebe8; overflow: hidden; margin-top: 10px; }
+    .progress > i { display: block; height: 100%; border-radius: inherit; background: var(--teal); transition: width .25s ease; }
+    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .team-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); overflow: hidden; }
+    .team-card::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--teal); }
+    .team-card:nth-child(2)::after { background: var(--peach); }
+    .team-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .team-name { margin: 0; font-size: 19px; letter-spacing: -.04em; }
+    .team-players { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .team-score { font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: -.08em; color: var(--teal); }
+    .team-card:nth-child(2) .team-score { color: var(--peach); }
+    .team-caption { margin-top: 17px; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .leader { color: var(--teal); font-weight: 700; }
+    .team-card:nth-child(2) .leader { color: var(--peach); }
+    .notice {
+      background: var(--gold-soft); border: 1px solid #ecdba9; color: #765c22;
+      border-radius: 16px; padding: 13px 15px; margin-bottom: 14px; line-height: 1.8;
+      display: flex; justify-content: space-between; gap: 14px; align-items: center;
+    }
+    .notice strong { display: block; color: #5e491a; }
+    .notice p { margin: 2px 0 0; font-size: 13px; }
+    .notice-actions { display: flex; gap: 7px; flex-shrink: 0; }
+    .layout { display: grid; grid-template-columns: minmax(280px, .85fr) minmax(0, 1.4fr); gap: 14px; align-items: start; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .section-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .section-head h3 { margin: 0; font-size: 17px; letter-spacing: -.03em; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .winner-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .team-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice {
+      min-height: 92px; text-align: right; border: 1px solid var(--line); background: var(--paper-2);
+      border-radius: 15px; padding: 13px; color: var(--ink); transition: .18s ease;
+    }
+    .choice:hover { border-color: #bcd9d4; }
+    .choice.selected { border: 2px solid var(--teal); background: var(--teal-soft); color: #175e5a; }
+    .choice:nth-child(2).selected { border-color: var(--peach); background: var(--peach-soft); color: #8a4d3a; }
+    .choice b { display: block; font-size: 14px; margin-bottom: 6px; }
+    .choice span { color: var(--muted); font-size: 11px; }
+    .choice.selected span { color: inherit; opacity: .78; }
+    .field { margin-top: 16px; }
+    .field label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 7px; }
+    .field input {
+      width: 100%; border: 1px solid var(--line); border-radius: 13px; background: #fff;
+      padding: 14px; outline: none; font-size: 20px; color: var(--ink); transition: .18s ease;
+    }
+    .field input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(36,123,120,.1); }
+    .field input:disabled { background: #f3f2ed; color: #a2a6a0; cursor: not-allowed; }
+    .entry-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .entry-actions { display: flex; gap: 8px; margin-top: 17px; }
+    .entry-actions .btn { flex: 1; }
+    .joke {
+      margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: #fbf3e8;
+      border: 1px solid #f2dfc6; color: #845e37; line-height: 1.7; font-size: 12px;
+    }
+    .round-list { display: grid; gap: 8px; }
+    .round-row {
+      display: grid; grid-template-columns: 54px 1fr 1fr 92px; gap: 8px; align-items: center;
+      border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fff;
+    }
+    .round-no { color: var(--muted); font-size: 12px; }
+    .round-value { border-radius: 10px; padding: 8px 9px; font-size: 12px; background: #f5f5ef; min-height: 36px; display: flex; align-items: center; gap: 6px; }
+    .round-value.win { background: var(--teal-soft); color: #17605c; font-weight: 700; }
+    .round-value.loss { background: var(--peach-soft); color: #8a4d3a; }
+    .round-value small { opacity: .72; font-weight: 400; }
+    .round-total { text-align: left; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .empty { padding: 38px 15px; text-align: center; color: var(--muted); line-height: 1.9; border: 1px dashed #dcded7; border-radius: 15px; }
+    .empty b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
+    .footnote { margin-top: 16px; text-align: center; color: #929897; font-size: 11px; }
+    .modal-backdrop { position: fixed; inset: 0; display: none; place-items: center; padding: 16px; background: rgba(31, 41, 41, .42); z-index: 20; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(590px, 100%); max-height: min(760px, 92vh); overflow: auto; background: var(--paper); border-radius: 22px; box-shadow: 0 22px 70px rgba(20,25,25,.22); padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .modal-head h3 { margin: 0; font-size: 19px; }
+    .modal-close { border: 0; background: #f0f0ea; width: 34px; height: 34px; border-radius: 50%; color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .form-grid .field { margin-top: 10px; }
+    .form-grid input { font-size: 15px; padding: 11px; }
+    .form-section { grid-column: 1/-1; margin: 15px 0 3px; font-size: 13px; color: var(--teal); font-weight: 700; }
+    .check-line { display: flex; align-items: center; gap: 8px; grid-column: 1/-1; color: var(--muted); font-size: 12px; margin-top: 15px; }
+    .check-line input { accent-color: var(--teal); }
+    .modal-submit { width: 100%; margin-top: 18px; }
+    .history-list, .manage-list { display: grid; gap: 9px; }
+    .history-item { border: 1px solid var(--line); border-radius: 15px; padding: 13px; background: #fff; }
+    .history-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .history-top b { font-size: 14px; }
+    .history-meta { color: var(--muted); font-size: 11px; margin-top: 5px; line-height: 1.8; }
+    .history-score { color: var(--teal); font-weight: 800; font-size: 17px; white-space: nowrap; }
+    .history-item:nth-child(2n) .history-score { color: var(--peach); }
+    .history-actions { display: flex; gap: 7px; margin-top: 10px; }
+    .mini-btn { border: 1px solid var(--line); background: var(--paper-2); border-radius: 9px; padding: 7px 10px; color: var(--muted); font-size: 11px; }
+    .manage-item { display: grid; grid-template-columns: 42px 1fr 1fr auto; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 13px; padding: 10px; }
+    .manage-item strong { color: var(--muted); font-size: 12px; }
+    .manage-item span { font-size: 12px; }
+    .modal-note { background: var(--teal-soft); color: #27625f; padding: 11px 12px; border-radius: 12px; line-height: 1.8; font-size: 12px; margin-bottom: 12px; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 30; background: #263536; color: #fff; border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 30px rgba(0,0,0,.18); display: none; max-width: min(460px, calc(100% - 32px)); text-align: center; font-size: 12px; }
+    .toast.show { display: block; animation: toast-in .2s ease; }
+    @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .entry-card { order: 1; }
+      .rounds-card { order: 2; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 14px 12px 48px; }
+      .topbar { align-items: flex-start; }
+      .top-actions { justify-content: flex-end; }
+      .top-actions .btn { padding: 8px 10px; font-size: 11px; }
+      .top-actions .btn:nth-child(1) { display: none; }
+      .hero { display: block; padding: 19px; }
+      .hero h2 { font-size: 23px; }
+      .progress-box { margin-top: 17px; text-align: right; }
+      .score-grid { gap: 8px; }
+      .team-card { padding: 14px; border-radius: 16px; }
+      .team-name { font-size: 15px; }
+      .team-players { font-size: 10px; line-height: 1.7; }
+      .team-score { font-size: 31px; }
+      .team-caption { font-size: 10px; margin-top: 11px; }
+      .notice { display: block; }
+      .notice-actions { margin-top: 9px; }
+      .card { padding: 15px; border-radius: 17px; }
+      .round-row { grid-template-columns: 38px 1fr 1fr; }
+      .round-total { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-section, .check-line { grid-column: auto; }
+      .manage-item { grid-template-columns: 30px 1fr auto; }
+      .manage-item span:nth-child(3) { display: none; }
+      .brand h1 { font-size: 18px; }
+      .brand-mark { width: 40px; height: 40px; border-radius: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><img src="./logo.png" alt="شعار خواطر" /></div>
+        <div><h1>خواطر</h1><p>سجل لطيف وواضح لمباراة الهاند</p></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn soft" data-action="install" id="installBtn">تثبيت التطبيق</button>
+        <button class="btn" data-action="history">السجل السابق</button>
+        <button class="btn" data-action="setup">إعداد المباراة</button>
+        <button class="btn primary" data-action="new-game">مباراة جديدة</button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <p class="footnote">البيانات محفوظة على هذا المتصفح فقط — لا توجد قاعدة بيانات أو رفع للإنترنت.</p>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "hand-score-local-v1";
+    const HISTORY_KEY = "hand-score-history-v1";
+    const ROUND_COUNT = 8;
+    const THEORETICAL_MAX = 310;
+    const LOSS_BONUS = 25;
+    const app = document.getElementById("app");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modal = document.getElementById("modal");
+    const toastEl = document.getElementById("toast");
+    let selectedWinner = null;
+    let jokeTimer = null;
+
+    const jokes = [
+      (winner, loser) => `فريق ${winner} اليوم مركز… يا ${loser} شدّوا الهمة 😄`,
+      (winner, loser) => `النقاط راحت على ${loser}، اعتبروها دورة تدريبية مجانية 😄`,
+      (winner, loser) => `يا ${loser}، الورق متعاون وياكم بس مو كفاية اليوم!`,
+      (winner, loser) => `فريق ${winner} أخذها بهدوء… ${loser} بعدكم بالمنافسة!`,
+      (winner, loser) => `مستواكم حلو يا ${loser}، بس الفريق الثاني أسرع بالحسبة 😄`,
+      (winner, loser) => `الفرّة راحت لفريق ${winner}… لا تخلّوها تتكرر يا ${loser}!`
+    ];
+
+    function uid() {
+      return (crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>'"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#039;",'"':"&quot;"}[ch]));
+    }
+    function fmt(value) { return Number(value || 0).toLocaleString("ar-IQ"); }
+    function dateTime(value) {
+      return new Intl.DateTimeFormat("ar-IQ", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+    }
+    function freshState(overrides = {}) {
+      return {
+        id: uid(),
+        teams: [
+          { name: "فريق النخبة", players: ["اللاعب الأول", "اللاعب الثاني"] },
+          { name: "فريق الصقور", players: ["اللاعب الثالث", "اللاعب الرابع"] }
+        ],
+        rounds: [],
+        finished: false,
+        finishedAt: null,
+        jokes: true,
+        decisionDismissedAt: null,
+        lastJoke: "",
+        ...overrides
+      };
+    }
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || freshState(); }
+      catch { return freshState(); }
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
+      catch { return []; }
+    }
+    function saveHistory(history) { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); }
+    function totalsFor(current = state) {
+      const totals = [0, 0];
+      current.rounds.forEach(round => {
+        totals[round.loser] += Number(round.points || 0) + LOSS_BONUS;
+      });
+      return totals;
+    }
+    function leaderFor(current = state) {
+      const totals = totalsFor(current);
+      if (totals[0] === totals[1]) return null;
+      return totals[0] < totals[1] ? 0 : 1;
+    }
+    function decisionFor(current = state) {
+      const remaining = ROUND_COUNT - current.rounds.length;
+      if (remaining <= 0 || current.finished || current.decisionDismissedAt === current.rounds.length) return null;
+      const totals = totalsFor(current);
+      if (totals[0] === totals[1]) return null;
+      const leader = totals[0] < totals[1] ? 0 : 1;
+      const trailer = 1 - leader;
+      const leaderWorst = totals[leader] + remaining * (THEORETICAL_MAX + LOSS_BONUS);
+      if (leaderWorst < totals[trailer]) {
+        return { leader, trailer, remaining, leaderWorst, trailerBest: totals[trailer], gap: totals[trailer] - leaderWorst };
+      }
+      return null;
+    }
+    function finishGame(reason = "manual") {
+      state.finished = true;
+      state.finishedAt = new Date().toISOString();
+      state.finishReason = reason;
+      saveState();
+      const history = loadHistory().filter(item => item.id !== state.id);
+      history.unshift({ ...state, totals: totalsFor(state) });
+      saveHistory(history.slice(0, 40));
+      render();
+      showToast("تم حفظ المباراة في السجل السابق");
+    }
+    function resetGame(nextTeams = null) {
+      const teams = nextTeams || state.teams;
+      state = freshState({ teams, jokes: state.jokes });
+      selectedWinner = null;
+      saveState();
+      closeModal();
+      render();
+      showToast("بدأت مباراة جديدة");
+    }
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(jokeTimer);
+      jokeTimer = setTimeout(() => toastEl.classList.remove("show"), 3600);
+    }
+    function teamPlayers(team) { return team.players.filter(Boolean).join(" · "); }
+    function teamTotalsMarkup(totals) {
+      return state.teams.map((team, index) => {
+        const isLeader = totals[0] !== totals[1] && totals[index] === Math.min(...totals);
+        return `<article class="team-card">
+          <div class="team-head"><div><h2 class="team-name">${esc(team.name)}</h2><div class="team-players">${esc(teamPlayers(team))}</div></div><div class="team-score">${fmt(totals[index])}</div></div>
+          <div class="team-caption"><span>${isLeader ? `<span class="leader">متقدم حاليًا</span>` : (totals[0] === totals[1] ? "تعادل بالنقاط" : "يحتاج يلحق")}</span><span>الهدف: الأقل</span></div>
+        </article>`;
+      }).join("");
+    }
+    function roundsMarkup() {
+      if (!state.rounds.length) return `<div class="empty"><b>ماكو فرّات مسجلة بعد</b>اختاروا الفريق الفائز وسجلوا نقاط الفريق الخاسر حتى تبدأ الحسبة.</div>`;
+      return `<div class="round-list">${state.rounds.map((round, index) => {
+        const loser = round.loser;
+        const winner = round.winner;
+        const applied = Number(round.points || 0) + LOSS_BONUS;
+        return `<div class="round-row">
+          <div class="round-no">فرّة ${index + 1}</div>
+          <div class="round-value ${winner === 0 ? "win" : "loss"}">${winner === 0 ? "XXX" : `${fmt(round.points)} + 25`} ${winner === 0 ? `<small>${esc(state.teams[0].name)}</small>` : `<small>${esc(state.teams[0].name)}</small>`}</div>
+          <div class="round-value ${winner === 1 ? "win" : "loss"}">${winner === 1 ? "XXX" : `${fmt(round.points)} + 25`} <small>${esc(state.teams[1].name)}</small></div>
+          <div class="round-total">المضاف: ${fmt(applied)}<br><small>${esc(state.teams[loser].name)}</small></div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+    function decisionMarkup(decision) {
+      if (!decision) return "";
+      const leader = state.teams[decision.leader];
+      const trailer = state.teams[decision.trailer];
+      return `<section class="notice">
+        <div><strong>المباراة محسومة حسابيًا لصالح ${esc(leader.name)}</strong><p>حتى لو خسر ${esc(leader.name)} كل الفرّات المتبقية وسجّل أعلى احتمال نظري، يبقى أقل من ${esc(trailer.name)} بفارق ${fmt(decision.gap)} نقطة.</p></div>
+        <div class="notice-actions"><button class="btn soft" data-action="continue-game">نكمل</button><button class="btn warning" data-action="finish-game">ننهيها</button></div>
+      </section>`;
+    }
+    function mainMarkup() {
+      const totals = totalsFor();
+      const remaining = ROUND_COUNT - state.rounds.length;
+      const decision = decisionFor();
+      const gameTitle = state.finished ? "انتهت المباراة" : "مباراة الهاند";
+      const statusText = state.finished ? `الفائز: ${state.teams[leaderFor() ?? 0].name}` : (state.rounds.length ? "الأقل بالنقاط هو المتقدم" : "سجلوا أول فرّة وخلو الحسبة علينا");
+      return `<section class="hero"><div><h2>${gameTitle}</h2><p>${statusText}. كل فريق يحصل على XXX عند الفوز، والخاسر تُضاف عليه نقاطه اليدوية مع 25 نقطة.</p></div><div class="progress-box"><strong>${fmt(state.rounds.length)} / ${ROUND_COUNT}</strong><span>${state.finished ? "تم حفظ نتيجة المباراة" : "الفرّات المسجلة"}</span><div class="progress"><i style="width:${Math.min(100, state.rounds.length / ROUND_COUNT * 100)}%"></i></div></div></section>
+      ${decisionMarkup(decision)}
+      <section class="score-grid">${teamTotalsMarkup(totals)}</section>
+      <section class="layout">
+        <article class="card entry-card">
+          <div class="section-head"><div><h3>تسجيل فرّة جديدة</h3><p>اختاروا الفائز، واكتبوا نقاط الفريق الخاسر فقط.</p></div></div>
+          ${state.finished ? `<div class="modal-note">هذه المباراة محفوظة. ابدأوا مباراة جديدة حتى تسجلون فرّات إضافية.</div>` : state.rounds.length >= ROUND_COUNT ? `<div class="modal-note">اكتملت الفرّات الثمانية وتم حفظ النتيجة.</div>` : `<div class="winner-label">منو فاز بهذه الفرّة؟</div><div class="team-choice">${state.teams.map((team, index) => `<button class="choice ${selectedWinner === index ? "selected" : ""}" data-winner="${index}"><b>${esc(team.name)}</b><span>${selectedWinner === index ? "تم اختيار الفائز" : "اضغط للاختيار"}</span></button>`).join("")}</div><div class="field"><label id="loserLabel">نقاط الفريق الخاسر</label><input id="pointsInput" type="number" min="0" step="1" placeholder="مثلاً 250" ${selectedWinner === null ? "disabled" : ""} /></div><p class="entry-note">الحقل مفتوح بدون حد. الحسم المبكر يستخدم فقط أعلى احتمال نظري: 310 نقطة + 25.</p><div class="entry-actions"><button class="btn primary" data-action="add-round" ${selectedWinner === null ? "disabled" : ""}>إضافة الفرّة</button><button class="btn" data-action="setup">تعديل الأسماء</button></div>`}
+          ${state.lastJoke && state.jokes ? `<div class="joke">${esc(state.lastJoke)}</div>` : ""}
+        </article>
+        <article class="card rounds-card"><div class="section-head"><div><h3>سجل المباراة</h3><p>الفرّة الفائزة تظهر XXX، والخاسرة تظهر نقاطها مع الإضافة.</p></div><button class="btn" data-action="manage-rounds">إدارة السجل</button></div>${roundsMarkup()}</article>
+      </section>`;
+    }
+    function render() {
+      app.innerHTML = mainMarkup();
+      document.querySelectorAll("[data-winner]").forEach(button => button.addEventListener("click", () => {
+        selectedWinner = Number(button.dataset.winner);
+        render();
+        document.getElementById("pointsInput")?.focus();
+      }));
+      document.querySelectorAll("[data-action]").forEach(button => button.addEventListener("click", () => handleAction(button.dataset.action)));
+    }
+    function handleAction(action) {
+      if (action === "setup") openSetup(false);
+      if (action === "new-game") openSetup(true);
+      if (action === "history") openHistory();
+      if (action === "install") installApp();
+      if (action === "manage-rounds") openManageRounds();
+      if (action === "continue-game") { state.decisionDismissedAt = state.rounds.length; saveState(); render(); showToast("نكمل اللعب، الحسبة بعدها محفوظة"); }
+      if (action === "finish-game") finishGame("early");
+      if (action === "add-round") addRound();
+    }
+    function addRound() {
+      if (selectedWinner === null || state.finished || state.rounds.length >= ROUND_COUNT) return;
+      const input = document.getElementById("pointsInput");
+      const points = Number(input?.value);
+      if (!Number.isFinite(points) || points < 0) { showToast("اكتب نقاط الفريق الخاسر أولاً"); input?.focus(); return; }
+      const loser = 1 - selectedWinner;
+      state.rounds.push({ winner: selectedWinner, loser, points: Math.round(points), createdAt: new Date().toISOString() });
+      state.decisionDismissedAt = null;
+      const joke = jokes[Math.floor(Math.random() * jokes.length)];
+      state.lastJoke = state.jokes ? joke(state.teams[selectedWinner].name, state.teams[loser].name) : "";
+      saveState();
+      selectedWinner = null;
+      render();
+      if (state.lastJoke) showToast(state.lastJoke);
+      if (state.rounds.length >= ROUND_COUNT) finishGame("complete");
+    }
+    function openModal(content) { modal.innerHTML = content; modalBackdrop.classList.add("open"); }
+    function closeModal() { modalBackdrop.classList.remove("open"); modal.innerHTML = ""; }
+    function openSetup(isNew) {
+      const t = state.teams;
+      openModal(`<div class="modal-head"><h3>${isNew ? "إعداد مباراة جديدة" : "تعديل بيانات المباراة"}</h3><button class="modal-close" data-close>×</button></div>
+        <p class="modal-note">اختاروا أسماء الفريقين واللاعبين. ${isNew ? "المباراة الحالية تبقى في السجل إذا كانت منتهية." : "تغيير الأسماء لا يغيّر النقاط المسجلة."}</p>
+        <form id="setupForm"><div class="form-grid">
+          <div class="form-section">الفريق الأول</div>
+          <div class="field"><label>اسم الفريق</label><input name="team0" value="${esc(t[0].name)}" required></div>
+          <div class="field"><label>اللاعب الأول</label><input name="p00" value="${esc(t[0].players[0])}" required></div>
+          <div class="field"><label>اللاعب الثاني</label><input name="p01" value="${esc(t[0].players[1])}" required></div>
+          <div class="form-section">الفريق الثاني</div>
+          <div class="field"><label>اسم الفريق</label><input name="team1" value="${esc(t[1].name)}" required></div>
+          <div class="field"><label>اللاعب الثالث</label><input name="p10" value="${esc(t[1].players[0])}" required></div>
+          <div class="field"><label>اللاعب الرابع</label><input name="p11" value="${esc(t[1].players[1])}" required></div>
+          <label class="check-line"><input type="checkbox" name="jokes" ${state.jokes ? "checked" : ""}> تفعيل عبارات المزح اللطيف بين الأصدقاء</label>
+        </div><button class="btn primary modal-submit">${isNew ? "بدء المباراة" : "حفظ الأسماء"}</button></form>`);
+      modal.querySelector("[data-close]").onclick = closeModal;
+      modal.querySelector("#setupForm").onsubmit = event => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const teams = [{ name: form.get("team0").trim(), players: [form.get("p00").trim(), form.get("p01").trim()] }, { name: form.get("team1").trim(), players: [form.get("p10").trim(), form.get("p11").trim()] }];
+        if (isNew && state.rounds.length && !confirm("بدء مباراة جديدة؟ ستبقى المباراة السابقة في السجل فقط إذا كانت منتهية.")) return;
+        if (isNew) resetGame(teams); else { state.teams = teams; state.jokes = form.get("jokes") === "on"; saveState(); closeModal(); render(); showToast("تم حفظ أسماء الفريقين"); }
+      };
+    }
+    function openManageRounds() {
+      const rows = state.rounds.map((round, index) => `<div class="manage-item"><strong>فرّة ${index + 1}</strong><span>${esc(state.teams[round.winner].name)} — XXX</span><span>${esc(state.teams[round.loser].name)} — ${fmt(round.points)} + 25</span><div><button class="mini-btn" data-edit="${index}">تعديل</button><button class="mini-btn" data-delete="${index}">حذف</button></div></div>`).join("");
+      openModal(`<div class="modal-head"><h3>إدارة سجل الفرّات</h3><button class="modal-close" data-close>×</button></div><p class="modal-note">هذه الأدوات مخفية عن جدول اللعب حتى يبقى التسجيل واضحًا. تعديل أي فرّة يعيد حساب المجموع والحسم.</p><div class="manage-list">${rows || `<div class="empty">لا توجد فرّات حتى الآن.</div>`}</div>`);
+      modal.querySelector("[data-close]").onclick = closeModal;
+      modal.querySelectorAll("[data-edit]").forEach(btn => btn.onclick = () => openEditRound(Number(btn.dataset.edit)));
+      modal.querySelectorAll("[data-delete]").forEach(btn => btn.onclick = () => {
+        const index = Number(btn.dataset.delete);
+        if (!confirm(`حذف الفرّة ${index + 1}؟`)) return;
+        state.rounds.splice(index, 1); state.finished = false; state.finishedAt = null; state.decisionDismissedAt = null; saveState(); closeModal(); render(); showToast("تم حذف الفرّة وإعادة الحسبة");
+      });
+    }
+    function openEditRound(index) {
+      const round = state.rounds[index];
+      openModal(`<div class="modal-head"><h3>تعديل الفرّة ${index + 1}</h3><button class="modal-close" data-close>×</button></div><form id="editRoundForm"><div class="winner-label">الفريق الفائز</div><div class="team-choice">${state.teams.map((team, i) => `<button type="button" class="choice ${round.winner === i ? "selected" : ""}" data-edit-winner="${i}"><b>${esc(team.name)}</b><span>${round.winner === i ? "الفائز الحالي" : "اختيار"}</span></button>`).join("")}</div><div class="field"><label>نقاط الفريق الخاسر</label><input id="editPoints" type="number" min="0" step="1" value="${round.points}" required></div><button class="btn primary modal-submit">حفظ التعديل</button></form>`);
+      let winner = round.winner;
+      modal.querySelector("[data-close]").onclick = closeModal;
+      modal.querySelectorAll("[data-edit-winner]").forEach(btn => btn.onclick = () => { winner = Number(btn.dataset.editWinner); modal.querySelectorAll("[data-edit-winner]").forEach(b => b.classList.toggle("selected", Number(b.dataset.editWinner) === winner)); });
+      modal.querySelector("#editRoundForm").onsubmit = event => { event.preventDefault(); const points = Number(modal.querySelector("#editPoints").value); if (!Number.isFinite(points) || points < 0) return; state.rounds[index] = { ...round, winner, loser: 1 - winner, points: Math.round(points) }; state.finished = false; state.finishedAt = null; state.decisionDismissedAt = null; saveState(); closeModal(); render(); showToast("تم تعديل الفرّة وإعادة الحسبة"); };
+    }
+    function openHistory() {
+      const history = loadHistory();
+      const items = history.map(game => { const totals = game.totals || totalsFor(game); const leader = totals[0] <= totals[1] ? 0 : 1; return `<div class="history-item"><div class="history-top"><div><b>${esc(game.teams[0].name)} <span class="history-score">${fmt(totals[0])}</span></b><div class="history-meta">${esc(teamPlayers(game.teams[0]))}<br>${esc(game.teams[1].name)} <strong>${fmt(totals[1])}</strong> · ${esc(teamPlayers(game.teams[1]))}<br>${game.finishedAt ? dateTime(game.finishedAt) : "مباراة محفوظة"} · ${game.rounds.length} فرّات</div></div><div class="history-score">${esc(game.teams[leader].name)}</div></div><div class="history-actions"><button class="mini-btn" data-view-game="${esc(game.id)}">عرض الفرّات</button><button class="mini-btn" data-share-game="${esc(game.id)}">مشاركة</button><button class="mini-btn" data-load-game="${esc(game.id)}">استرجاع</button></div></div>`; }).join("");
+      openModal(`<div class="modal-head"><h3>السجل السابق</h3><button class="modal-close" data-close>×</button></div><p class="modal-note">السجل محفوظ على هذا الجهاز فقط. تقدرون ترجعون أي مباراة وتشوفون فرّاتها أو تشاركون النتيجة كصورة.</p><div class="history-list">${items || `<div class="empty"><b>السجل بعده فارغ</b>بعد إنهاء أول مباراة راح تظهر هنا.</div>`}</div>${history.length ? `<button class="btn danger modal-submit" data-clear-history>مسح السجل السابق</button>` : ""}`);
+      modal.querySelector("[data-close]").onclick = closeModal;
+      modal.querySelectorAll("[data-view-game]").forEach(btn => btn.onclick = () => viewHistoryGame(btn.dataset.viewGame));
+      modal.querySelectorAll("[data-share-game]").forEach(btn => btn.onclick = () => shareGame(btn.dataset.shareGame));
+      modal.querySelectorAll("[data-load-game]").forEach(btn => btn.onclick = () => { const game = history.find(item => item.id === btn.dataset.loadGame); if (!game) return; if (!confirm("استرجاع هذه المباراة سيستبدل المباراة الحالية. متابعة؟")) return; state = { ...game, finished: false, finishedAt: null, decisionDismissedAt: null }; saveState(); closeModal(); render(); showToast("تم استرجاع المباراة"); });
+      modal.querySelector("[data-clear-history]")?.addEventListener("click", () => { if (!confirm("مسح كل السجل السابق؟")) return; saveHistory([]); openHistory(); });
+    }
+    function viewHistoryGame(id) {
+      const game = loadHistory().find(item => item.id === id); if (!game) return;
+      const totals = game.totals || totalsFor(game);
+      openModal(`<div class="modal-head"><h3>تفاصيل المباراة</h3><button class="modal-close" data-close>×</button></div><div class="score-grid">${game.teams.map((team, i) => `<div class="team-card"><h2 class="team-name">${esc(team.name)}</h2><div class="team-players">${esc(teamPlayers(team))}</div><div class="team-score">${fmt(totals[i])}</div></div>`).join("")}</div><div class="round-list" style="margin-top:12px">${game.rounds.map((r, i) => `<div class="round-row"><div class="round-no">فرّة ${i + 1}</div><div class="round-value ${r.winner === 0 ? "win" : "loss"}">${r.winner === 0 ? "XXX" : `${fmt(r.points)} + 25`}</div><div class="round-value ${r.winner === 1 ? "win" : "loss"}">${r.winner === 1 ? "XXX" : `${fmt(r.points)} + 25`}</div><div class="round-total">${esc(game.teams[r.loser].name)}</div></div>`).join("")}</div><button class="btn primary modal-submit" data-share-detail="${esc(game.id)}">مشاركة النتيجة</button>`);
+      modal.querySelector("[data-close]").onclick = closeModal;
+      modal.querySelector("[data-share-detail]").onclick = () => shareGame(game.id);
+    }
+    function gameById(id) { return loadHistory().find(item => item.id === id); }
+    function shareText(game) {
+      const totals = game.totals || totalsFor(game);
+      const winner = totals[0] <= totals[1] ? 0 : 1;
+      const lines = [
+        `خواطر | نتيجة مباراة هاند`,
+        `${game.teams[0].name}: ${fmt(totals[0])} — ${game.teams[1].name}: ${fmt(totals[1])}`,
+        `الفائز: ${game.teams[winner].name}`,
+        `اللاعبون: ${teamPlayers(game.teams[0])} مقابل ${teamPlayers(game.teams[1])}`,
+        "",
+        ...game.rounds.map((round, index) => `الفرّة ${index + 1}: ${game.teams[round.winner].name} فاز — ${game.teams[round.loser].name}: ${fmt(round.points)} + 25`)
+      ];
+      return lines.join("\n");
+    }
+    async function shareImage(game) {
+      const totals = game.totals || totalsFor(game);
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200; canvas.height = 900;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f6f4ee"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#fffdf9"; ctx.roundRect(38, 38, 1124, 824, 28); ctx.fill();
+      const rtl = (text, x, y, size, color, weight = "400") => { ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.font = `${weight} ${size}px Tahoma, Arial`; ctx.fillStyle = color; ctx.fillText(text, x, y); };
+      rtl("خواطر", 1080, 110, 42, "#247b78", "700");
+      rtl("نتيجة مباراة هاند", 1080, 150, 22, "#788083");
+      ctx.fillStyle = "#e4f2ef"; ctx.roundRect(80, 200, 500, 170, 22); ctx.fill();
+      ctx.fillStyle = "#fbe9df"; ctx.roundRect(620, 200, 500, 170, 22); ctx.fill();
+      rtl(game.teams[0].name, 530, 252, 28, "#175e5a", "700");
+      rtl(teamPlayers(game.teams[0]), 530, 286, 18, "#53706e");
+      rtl(fmt(totals[0]), 530, 345, 62, "#247b78", "700");
+      rtl(game.teams[1].name, 1070, 252, 28, "#8a4d3a", "700");
+      rtl(teamPlayers(game.teams[1]), 1070, 286, 18, "#80655d");
+      rtl(fmt(totals[1]), 1070, 345, 62, "#c8765a", "700");
+      rtl("سجل الفرّات", 1080, 430, 24, "#202b2d", "700");
+      ctx.strokeStyle = "#e8e5dc"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(80, 450); ctx.lineTo(1120, 450); ctx.stroke();
+      game.rounds.forEach((round, index) => {
+        const y = 490 + index * 42;
+        rtl(`فرّة ${index + 1}`, 1080, y, 18, "#788083");
+        rtl(`${game.teams[0].name}: ${round.winner === 0 ? "XXX" : `${fmt(round.points)} + 25`}`, 760, y, 17, round.winner === 0 ? "#247b78" : "#8a4d3a", round.winner === 0 ? "700" : "400");
+        rtl(`${game.teams[1].name}: ${round.winner === 1 ? "XXX" : `${fmt(round.points)} + 25`}`, 420, y, 17, round.winner === 1 ? "#c8765a" : "#8a4d3a", round.winner === 1 ? "700" : "400");
+      });
+      return new Promise(resolve => canvas.toBlob(resolve, "image/png", .95));
+    }
+    async function shareGame(id) {
+      const game = gameById(id); if (!game) return;
+      const text = shareText(game);
+      try {
+        const blob = await shareImage(game);
+        const file = new File([blob], `khawater-${Date.now()}.png`, { type: "image/png" });
+        const canShareFile = navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }));
+        if (canShareFile) await navigator.share({ title: "نتيجة مباراة خواطر", text, files: [file] });
+        else if (navigator.share) await navigator.share({ title: "نتيجة مباراة خواطر", text });
+        else { await navigator.clipboard.writeText(text); showToast("تم نسخ جدول النتيجة للمشاركة"); return; }
+        showToast("تم تجهيز النتيجة للمشاركة");
+      } catch (error) {
+        if (error?.name === "AbortError") return;
+        try { await navigator.clipboard.writeText(text); showToast("تعذرت الصورة، تم نسخ جدول النتيجة"); }
+        catch { showToast("تعذرت المشاركة من هذا المتصفح"); }
+      }
+    }
+    let deferredInstallPrompt = null;
+    async function installApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      showToast("من قائمة المتصفح اختاروا: إضافة إلى الشاشة الرئيسية");
+    }
+    window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); deferredInstallPrompt = event; });
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; showToast("تم تثبيت خواطر على الهاتف"); });
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    document.addEventListener("click", event => {
+      if (event.target === modalBackdrop) closeModal();
+      const close = event.target.closest("[data-close]"); if (close) closeModal();
+    });
+    document.querySelectorAll("[data-action]").forEach(button => button.addEventListener("click", () => handleAction(button.dataset.action)));
+    let state = loadState();
+    render();
+  </script>
+</body>
+</html>

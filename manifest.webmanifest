@@ -1,0 +1,16 @@
+{
+  "name": "خواطر | حساب الهاند",
+  "short_name": "خواطر",
+  "description": "تسجيل نقاط لعبة الهاند وحفظ سجل المباريات محليًا",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#247b78",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
